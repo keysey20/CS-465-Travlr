@@ -1,10 +1,15 @@
 <h2>Trips</h2>
-<p><a routerLink="/add-trip">Add Trip</a></p>
+<p *ngIf="isLoggedIn()"><a routerLink="/add-trip">Add Trip</a></p>
 
 @if (errorMessage()) {
   <p role="alert">{{ errorMessage() }}</p>
 }
 
-@for (trip of trips(); track trip.code) {
-  <app-trip-card [trip]="trip"></app-trip-card>
-}
+<div class="row">
+  @for (trip of trips(); track trip.code) {
+    <app-trip-card
+      [trip]="trip"
+      class="col-md-4 mt-2">
+    </app-trip-card>
+  }
+</div>

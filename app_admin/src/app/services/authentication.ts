@@ -63,4 +63,52 @@ public getCurrentUser(): User {
   const { email, name } = JSON.parse(atob(token.split('.')[1]));
   return { email, name } as User;
 }
+
+// Login method that leverages the login method in tripDataService
+// Because that method returns an observable, we subscribe to the
+// result and only process when the Observable condition is satisfied
+// Uncomment the two console.log messages for additional debugging
+// information.
+public login(user: User, passwd: string) : void {
+  this.tripDataService.login(user,passwd)
+    .subscribe({
+      next: (value: any) => {
+        if(value)
+        {
+          console.log(value);
+          this.authResp = value;
+          this.saveToken(this.authResp.token);
+        }
+      },
+      error: (error: any) => {
+        console.log('Error: ' + error);
+      }
+    })
+}
+
+// Register method that leverages the register method in
+// tripDataService
+// Because that method returns an observable, we subscribe to the
+// result and only process when the Observable condition is satisfied
+// Uncomment the two console.log messages for additional debugging
+// information. Please Note: This method is nearly identical to the
+// login method because the behavior of the API logs a new user in
+// immediately upon registration
+public register(user: User, passwd: string) : void {
+  this.tripDataService.register(user,passwd)
+    .subscribe({
+      next: (value: any) => {
+        if(value)
+        {
+          console.log(value);
+          this.authResp = value;
+          this.saveToken(this.authResp.token);
+        }
+      },
+      error: (error: any) => {
+        console.log('Error: ' + error);
+      }
+    })
+}
+
 }
