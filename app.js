@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 
 const apiRouter = require('./app_api/routes');
@@ -34,11 +35,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
-// Serve static Travlr assets
 const publicPath = path.join(__dirname, 'app_server', 'public');
 
-// Serve CSS, images, and other static assets
-app.use(express.static(publicPath));
+
 app.use(passport.initialize());
 // Enable CORS
 app.use('/api', (req, res, next) => {
@@ -49,6 +48,9 @@ app.use('/api', (req, res, next) => {
 });
 app.use('/api', apiRouter);
 app.use('/', mvcRouter);
+
+// Serve CSS, images, and other static assets
+app.use(express.static(publicPath));
 
 // Preserve existing Express Generator routes
 app.use('/express', indexRouter);
